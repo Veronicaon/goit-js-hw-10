@@ -3,7 +3,7 @@ import 'flatpickr/dist/flatpickr.min.css';
 import iziToast from 'izitoast';
 import 'izitoast/dist/css/iziToast.min.css';
 
-const startBtn = document.getElementById('start-btn');
+const startBtn = document.querySelector('[data-start]');
 let selectedDate = null;
 let intervalId = null;
 
