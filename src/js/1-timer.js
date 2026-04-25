@@ -4,6 +4,7 @@ import iziToast from 'izitoast';
 import 'izitoast/dist/css/iziToast.min.css';
 
 const startBtn = document.querySelector('[data-start]');
+const dateInput = document.querySelector('#datetime-picker');
 let selectedDate = null;
 let intervalId = null;
 
@@ -57,6 +58,7 @@ function updateTimer({ days, hours, minutes, seconds }) {
 
 startBtn.addEventListener('click', () => {
   startBtn.disabled = true;
+  dateInput.disabled = true;
 
   intervalId = setInterval(() => {
     const ms = selectedDate - new Date();
@@ -64,6 +66,7 @@ startBtn.addEventListener('click', () => {
     if (ms <= 0) {
       clearInterval(intervalId);
       updateTimer({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+      dateInput.disabled = false;
       return;
     }
 
